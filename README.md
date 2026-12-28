@@ -20,7 +20,7 @@ Full IDE support for the **IC10 MIPS-like scripting language** used in
 
 ### Documentation
 - **Quick-docs** (Ctrl+Q) — full descriptions for all instructions, registers, device slots, and enum values
-- **Stationpedia integration** — game device data (logic properties, type hashes, reagent lists) downloaded at build time and used for completions and docs
+- **Stationpedia integration** — game device data (logic properties, type hashes, reagent lists) extracted from the game and used for completions and docs
 - **Deprecation notices** — deprecated logic types and instructions are highlighted with a warning and a migration hint
 
 ### Debugger
@@ -99,9 +99,19 @@ This launches a fresh IntelliJ IDEA instance with the plugin installed.
 
 ### Stationpedia data
 
-Device data (logic properties, type hashes, recipes) is downloaded from
-[StationeersStationpediaExtractor](https://github.com/aproposmath/StationeersStationpediaExtractor)
-at build time and bundled with the plugin. Run `./gradlew downloadStationpedia` to refresh it manually.
+Enum values and device data (logic properties, type hashes, recipes) are extracted from the game and
+committed under `src/main/resources/data`. The game version they come from is stored in the
+`gameVersion` field of `stationpedia.json`.
+
+To refresh them after a game update (Windows, requires the .NET SDK, Steam running and Stationeers closed):
+
+```powershell
+./tools/data-extractor/extract.ps1 -GameDir "C:\Program Files (x86)\Steam\steamapps\common\Stationeers"
+```
+
+The script runs the game headless with a small [BepInEx](https://github.com/BepInEx/BepInEx) plugin from a
+temporary folder, so the installed game, saves and settings are not modified. The export is based on
+[StationeersStationpediaExtractor](https://github.com/Ryex/StationeersStationpediaExtractor) (MIT).
 
 ### Tests
 

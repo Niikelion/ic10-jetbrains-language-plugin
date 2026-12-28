@@ -14,6 +14,7 @@ private fun aggregate(mode: Int, values: List<Double>): Double = when (mode) {
     1 -> values.sum()
     2 -> values.minOrNull() ?: 0.0
     3 -> values.maxOrNull() ?: 0.0
+    4 -> values.size.toDouble()
     else -> 0.0
 }
 typealias InstructionAction = InstructionContext.(args: Array<IValue>) -> Unit
@@ -167,7 +168,7 @@ object Instructions {
         branch(name, description, 3, relative, call) { args -> action(args[0], args[1]) }
 
     private fun branch(name: String, description: String, relative: Boolean = false, call: Boolean = false, action: (a: Double, b: Double, c: Double) -> Boolean) =
-        branch(name, description, 3, relative, call) { args -> action(args[0], args[1], args[2]) }
+        branch(name, description, 4, relative, call) { args -> action(args[0], args[1], args[2]) }
 
     private fun branchDevice(name: String, description: String, relative: Boolean = false, call: Boolean = false, action: (deviceId: Long) -> Boolean) =
         branch(name, "device d $description", listOf(targetDevice, value("a")), relative, call) { args -> action(program.get(args[0].asDevice)) }
@@ -234,7 +235,7 @@ object Instructions {
         branch("bnez", "a != 0") { a -> a != 0.0 },
         branch("bnezal", "a != 0", call = true) { a -> a != 0.0 },
         branch("brap", "abs(a - b) <= max(c * max(abs(a), abs(b)), epsilon * 8)", relative = true) { a, b, c -> ap(a, b, c) },
-        branch("brapz", "abs(a) <= max(c * abs(a), epsilon * 8)", relative = true) { a, b -> ap(a, 0.0, b) },
+        branch("brapz", "abs(a) <= max(b * abs(a), epsilon * 8)", relative = true) { a, b -> ap(a, 0.0, b) },
         branch("brdns", "device is not set", listOf(targetDevice, value("a")), relative = true, call = false) { args ->
             program.get(args[0].asDevice) == 0L
         },
@@ -257,6 +258,7 @@ object Instructions {
         branch("brne", "a != b", relative = true) { a, b -> a != b },
         branch("brnez", "a != 0", relative = true) { a -> a != 0.0 },
         op("ceil", "smallest integer greater than a") { a -> ceil(a) },
+        op("clamp", "a constrained to the inclusive range from b (minimum) to c (maximum)") { a, b, c -> min(max(a, b), c) },
         Instruction(
             "clr",
             "Clears the stack memory for the provided device",
@@ -544,6 +546,8 @@ object Instructions {
             val devicePrefabHash = global.prefabHash(deviceId) ?: throw DeviceNotFoundError(deviceId)
             program.set(result, (Reagents.findSourcePrefabHash(devicePrefabHash, reagentHash) ?: 0L).toDouble())
         },
+        op("rol", "a rotated left by b bits, within 54 bits") { a, b -> rotateLeft(a, b.toInt()) },
+        op("ror", "a rotated right by b bits, within 54 bits") { a, b -> rotateLeft(a, -(b.toInt() % ROTATION_WIDTH)) },
         op("round", "a rounded to the nearest integer") { a -> round(a) },
         Instruction(
             "s",
@@ -617,6 +621,7 @@ object Instructions {
         op("seqz", "a == 0 ? 1 : 0") { a -> select(a == 0.0) },
         op("sge", "a >= b ? 1 : 0") { a, b -> select(a >= b) },
         op("sgez", "a >= 0 ? 1 : 0") { a -> select(a >= 0.0) },
+        op("sgn", "sign of a: -1, 0 or 1") { a -> if (a > 0.0) 1.0 else if (a < 0.0) -1.0 else 0.0 },
         op("sgt", "a > b ? 1 : 0") { a, b -> select(a > b) },
         op("sgtz", "a > 0 ? 1 : 0") { a -> select(a > 0.0) },
         op("sin", "sin(a)") { a -> sin(a) },
@@ -665,8 +670,17 @@ object Instructions {
 // instead read the low 54 bits of the operand before projecting the result back.
 private const val GAME_SIGN_BIT = 1L shl 53
 private const val GAME_VALUE_MASK = (1L shl 53) - 1L
+private const val UNSIGNED_VALUE_MASK = (1L shl 54) - 1L
+
+// Rotations wrap around all 54 bits, including the sign bit.
+private const val ROTATION_WIDTH = 54
+private fun rotateLeft(value: Double, count: Int): Double {
+    val bits = value.toUnsignedValueBits()
+    val shift = count.mod(ROTATION_WIDTH)
+    return (((bits shl shift) or (bits ushr (ROTATION_WIDTH - shift))) and UNSIGNED_VALUE_MASK).toValueDouble()
+}
 
 private fun Double.toSignedValueBits(): Long = toLong() % GAME_SIGN_BIT
-private fun Double.toUnsignedValueBits(): Long = toLong() and ((1L shl 54) - 1L)
+private fun Double.toUnsignedValueBits(): Long = (this % GAME_SIGN_BIT.toDouble()).toLong() and UNSIGNED_VALUE_MASK
 private fun Long.toValueDouble(): Double =
     (if (this and GAME_SIGN_BIT != 0L) (this and GAME_VALUE_MASK) - GAME_SIGN_BIT else this and GAME_VALUE_MASK).toDouble()

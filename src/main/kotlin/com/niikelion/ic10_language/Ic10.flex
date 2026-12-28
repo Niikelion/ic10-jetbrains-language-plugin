@@ -1,5 +1,6 @@
 package com.niikelion.ic10_language;
 
+import com.intellij.lexer.FlexLexer;
 import com.intellij.psi.tree.IElementType;
 import com.niikelion.ic10_language.psi.Ic10Types;
 import com.intellij.psi.TokenType;
@@ -22,7 +23,8 @@ MACRO_START=[A-Z]+"("
 MACRO_END=")"
 MACRO_CONTENT=\"[a-zA-Z0-9_ ]+\"
 
-NAME=[a-zA-Z_][a-zA-Z0-9_]*
+// Names may start with digits, but need at least one non-digit to be distinguishable from numbers.
+NAME=[0-9]*[a-zA-Z_][a-zA-Z0-9_]*
 BINARY="%"[0-1](_?[0-1])*
 DECIMAL=[0-9]+
 HEXADECIMAL="$"[0-9A-F](_?[0-9A-F])*

@@ -28,8 +28,8 @@ object Macros {
     }
     private val macros = arrayOf(
         hash,
-        Macro("STR", "Packs up to 5 characters of given string into an integer") { value ->
-            if (value.length > 5) Macro.ParseResult.Failure("Text exceeds 5 characters")
+        Macro("STR", "Packs up to 6 characters of given string into an integer") { value ->
+            if (value.length > 6) Macro.ParseResult.Failure("Text exceeds 6 characters")
             else value.map { it.code.toLong() }.reduce { acc, i -> (acc shl 8) or i }.let(Macro.ParseResult::Success)
         }
     ).associateBy(Macro::name)
