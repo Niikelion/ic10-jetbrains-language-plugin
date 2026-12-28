@@ -45,6 +45,5 @@ bin/
 CLAUDE.md
 .intellijPlatform
 
-### Downloaded game data ###
-src/main/resources/data/enums.json
-src/main/resources/data/stationpedia.json
+### Data extractor ###
+tools/data-extractor/obj/

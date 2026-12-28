@@ -97,11 +97,11 @@ class Ic10Lexer implements FlexLexer {
 
   private static final String ZZ_ACTION_PACKED_0 =
     "\2\0\1\1\1\2\2\3\1\4\3\1\1\5\1\6"+
-    "\1\7\2\10\1\1\1\11\1\12\1\13\1\0\1\14"+
-    "\3\0\1\15\1\16";
+    "\1\7\2\10\1\1\1\11\1\12\1\13\1\6\1\0"+
+    "\1\14\3\0\1\15\1\16";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[26];
+    int [] result = new int[27];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -128,11 +128,11 @@ class Ic10Lexer implements FlexLexer {
   private static final String ZZ_ROWMAP_PACKED_0 =
     "\0\0\0\25\0\52\0\77\0\52\0\124\0\151\0\176"+
     "\0\223\0\250\0\52\0\275\0\52\0\322\0\347\0\374"+
-    "\0\52\0\u0111\0\u0126\0\u013b\0\52\0\u0150\0\176\0\223"+
-    "\0\u013b\0\52";
+    "\0\52\0\u0111\0\u0126\0\u013b\0\u0150\0\52\0\u0165\0\176"+
+    "\0\223\0\u0150\0\52";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[26];
+    int [] result = new int[27];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -160,14 +160,15 @@ class Ic10Lexer implements FlexLexer {
     "\6\3\1\20\4\3\1\21\11\3\26\0\1\4\3\0"+
     "\1\4\21\0\1\5\22\0\2\7\1\0\1\7\1\0"+
     "\20\7\16\0\2\22\1\0\1\22\21\0\1\23\24\0"+
-    "\2\14\22\0\1\24\2\14\17\0\1\25\3\0\2\17"+
-    "\1\0\2\16\2\17\16\0\2\17\1\0\4\17\5\0"+
-    "\1\26\10\0\2\26\1\0\4\26\16\0\2\22\1\0"+
-    "\1\22\1\0\1\27\17\0\1\23\4\0\1\30\17\0"+
-    "\2\31\12\0\1\26\1\32\7\0\2\26\1\0\4\26";
+    "\2\24\22\0\1\25\2\14\1\0\4\17\12\0\1\26"+
+    "\3\0\2\17\1\0\2\16\2\17\16\0\2\17\1\0"+
+    "\4\17\5\0\1\27\10\0\2\27\1\0\4\27\16\0"+
+    "\2\22\1\0\1\22\1\0\1\30\17\0\1\23\4\0"+
+    "\1\31\16\0\1\25\2\24\23\0\2\32\12\0\1\27"+
+    "\1\33\7\0\2\27\1\0\4\27";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[357];
+    int [] result = new int[378];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -206,10 +207,10 @@ class Ic10Lexer implements FlexLexer {
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
     "\2\0\1\11\1\1\1\11\5\1\1\11\1\1\1\11"+
-    "\3\1\1\11\2\1\1\0\1\11\3\0\1\1\1\11";
+    "\3\1\1\11\3\1\1\0\1\11\3\0\1\1\1\11";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[26];
+    int [] result = new int[27];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;

@@ -152,6 +152,10 @@
             language="Ic10"
             implementationClass="com.niikelion.ic10_language.Ic10RefactoringSupportProvider"
     />
+    <lang.namesValidator
+            language="Ic10"
+            implementationClass="com.niikelion.ic10_language.Ic10NamesValidator"
+    />
     <gotoSymbolContributor
             implementation="com.niikelion.ic10_language.navigation.Ic10ChooseByNameContributor"
     />
