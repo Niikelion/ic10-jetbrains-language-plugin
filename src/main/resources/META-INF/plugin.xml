@@ -35,7 +35,7 @@
     <ul>
       <li>Quick-docs for all IC10 instructions with parameter descriptions</li>
       <li>Quick-docs for registers, device references, and enum values</li>
-      <li>Stationpedia integration: game device data downloaded at build time, used for logic-property completions and docs</li>
+      <li>Stationpedia integration: game device data extracted from the game, used for logic-property completions and docs</li>
       <li>Deprecation notices for deprecated logic types</li>
       <li>Enum value support: <code>LogicType.Activate</code> style literals with highlighting and completions</li>
     </ul>
@@ -52,6 +52,17 @@
 
   <change-notes><![CDATA[
     <ul>
+      <li><b>2.3</b>
+        <ul>
+          <li>Updated game data for the Sanitation Update (game version 0.2.6437.27829), including new logic types such as <code>RatioHydrochloricAcid</code> and <code>RatioOzone</code>.</li>
+          <li>Added the <code>rol</code>, <code>ror</code>, <code>clamp</code> and <code>sgn</code> instructions.</li>
+          <li>Added the <code>Count</code> batch mode.</li>
+          <li>Aliases, defines, labels and <code>rename</code> now accept names that start with digits.</li>
+          <li><code>STR</code> now allows up to 6 characters.</li>
+          <li><code>bap</code>, <code>bna</code> and their <code>al</code>/relative variants now take the previously missing jump target argument.</li>
+          <li><code>srl</code>, <code>ext</code> and <code>ins</code> now reduce unsigned operands modulo 2^53 first, matching the game.</li>
+        </ul>
+      </li>
       <li><b>2.2</b>
         <ul>
           <li>Slot instructions (<code>ls</code>, <code>ss</code>, <code>lbs</code>, <code>lbns</code>, <code>sbs</code>) are now fully simulated — they no longer cause a compilation error in run configurations.</li>

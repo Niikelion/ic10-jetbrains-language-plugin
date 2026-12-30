@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.niikelion.ic10-plugin-jetbrains"
-version = "2.2"
+version = "2.3"
 
 java {
   toolchain {
