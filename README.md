@@ -3,7 +3,7 @@
 Full IDE support for the **IC10 MIPS-like scripting language** used in
 [Stationeers](https://store.steampowered.com/app/544550/Stationeers/).
 
-**Current version: 2.2**
+**Current version: 2.3**
 
 ## Features
 
@@ -148,6 +148,15 @@ src/main/kotlin/…/ic10_language/
 
 
 ## Changelog
+
+### 2.3
+- Updated game data for the Sanitation Update (game version 0.2.6437.27829), including new logic types such as `RatioHydrochloricAcid` and `RatioOzone`.
+- Added the `rol`, `ror`, `clamp` and `sgn` instructions.
+- Added the `Count` batch mode.
+- Aliases, defines, labels and `rename` now accept names that start with digits.
+- `STR` now allows up to 6 characters.
+- `bap`, `bna` and their `al`/relative variants now take the previously missing jump target argument.
+- `srl`, `ext` and `ins` now reduce unsigned operands modulo 2^53 first, matching the game.
 
 ### 2.2
 - Slot instructions (`ls`, `ss`, `lbs`, `lbns`, `sbs`) are now fully simulated — they no longer cause a compilation error in run configurations.
